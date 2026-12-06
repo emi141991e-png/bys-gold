@@ -1,0 +1,17 @@
+.academy-workspace [hidden] { display: none !important; }
+.academy-workspace #academy-charts.academy-single-chart { grid-template-columns: minmax(0, 1fr); }
+.smart-suite.academy-workspace #academy-chart,
+.academy-workspace #academy-context { height: clamp(270px, 42vh, 460px); min-height: 0; }
+.academy-workspace .smart-toolbar button { min-height: 44px; }
+.academy-workspace button[aria-pressed="true"] { background: #25476e; color: #fff; }
+.academy-workspace button:disabled { opacity: .53; cursor: default; }
+.academy-workspace [data-trade="BUY"],
+.academy-workspace [data-answer="BUY"] { border-color: #16877e; }
+.academy-workspace [data-trade="SELL"],
+.academy-workspace [data-answer="SELL"] { border-color: #bc5956; }
+.academy-workspace #academy-score { color: #e3c678; font-weight: 700; }
+.academy-workspace canvas:focus-visible { outline: 2px solid #ffd166; outline-offset: -2px; }
+@media (max-width: 950px) {
+  .smart-suite.academy-workspace #academy-chart,
+  .academy-workspace #academy-context { height: clamp(215px, 32vh, 350px); }
+}
