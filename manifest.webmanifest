@@ -1,0 +1,1 @@
+{"id": "./", "name": "BYS GOLD", "short_name": "BYS GOLD", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#000000", "theme_color": "#101820", "icons": [{"src": "./bys-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "./bys-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
