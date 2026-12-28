@@ -1,2 +1,5 @@
-// No quote caching and no background push configured.
+// No quote caching. Short-lived background pre-alerts; never trading commands.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil(clients.claim()));
+self.addEventListener('push',event=>{event.waitUntil((async()=>{let p;try{p=event.data.json();}catch{return;}if(!p||typeof p.title!=='string'||typeof p.body!=='string'||!Number.isFinite(p.expiresAtMs)||p.expiresAtMs<Date.now()||p.expiresAtMs>Date.now()+60000)return;await self.registration.showNotification(p.title.slice(0,100),{body:p.body.slice(0,600),tag:String(p.tag||'bys-zone').slice(0,120),icon:'./bys-icon-192.png',badge:'./bys-icon-192.png',data:{url:self.registration.scope},timestamp:p.time,renotify:false});})());});
 self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{const target=list.find(c=>c.url.startsWith(self.registration.scope));return target?target.focus():clients.openWindow(self.registration.scope);}));});
